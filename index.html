@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitobXona — Elektron Kutubxona</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1108;
+      --parchment: #f5efe6;
+      --cream: #faf6f0;
+      --gold: #c9902a;
+      --gold-light: #e8b84b;
+      --rust: #8b3a1a;
+      --sage: #4a5e4a;
+      --shadow: rgba(26,17,8,0.15);
+      --card-bg: #fffdf8;
+    }
+
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--ink);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span { font-style: italic; color: #fff; }
+
+    .header-actions { display: flex; gap: 1rem; align-items: center; }
+
+    .btn {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.45rem 1.2rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+    .btn-gold:hover { background: var(--gold-light); color: var(--ink); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+    }
+    .btn-outline:hover { background: var(--gold); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1108 0%, #2e1d0e 50%, #1a2a1a 100%);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9902a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .hero h1 em { color: var(--gold-light); font-style: italic; }
+    .hero p {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      position: relative;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      position: relative;
+      margin-top: 2rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+    }
+    .stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+    /* ── SEARCH ── */
+    .search-bar {
+      max-width: 600px;
+      margin: -1.5rem auto 0;
+      position: relative;
+      z-index: 10;
+      padding: 0 1rem;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 1rem 3.5rem 1rem 1.4rem;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+    }
+    .search-bar input::placeholder { color: #aaa; }
+    .search-icon {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.3rem;
+      pointer-events: none;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--ink);
+    }
+    .section-count {
+      font-size: 0.95rem;
+      color: #888;
+    }
+
+    /* ── BOOK GRID ── */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .book-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 2px 12px var(--shadow);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px var(--shadow);
+    }
+
+    .book-cover {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .book-cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .book-info { padding: 0.9rem; flex: 1; display: flex; flex-direction: column; gap: 0.3rem; }
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .book-author { font-size: 0.88rem; color: var(--rust); font-style: italic; }
+    .book-genre {
+      font-size: 0.78rem;
+      background: var(--parchment);
+      color: var(--sage);
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      display: inline-block;
+      width: fit-content;
+      margin-top: auto;
+    }
+    .book-type-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.65);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #999;
+    }
+    .empty-state .icon { font-size: 4rem; margin-bottom: 1rem; }
+    .empty-state p { font-size: 1.2rem; }
+
+    /* ── MODAL OVERLAY ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,6,2,0.75);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .overlay.active { opacity: 1; pointer-events: all; }
+
+    /* ── UPLOAD MODAL ── */
+    .upload-modal {
+      background: var(--cream);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      padding: 2.2rem;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+      transform: scale(0.95);
+      transition: transform 0.3s;
+    }
+    .overlay.active .upload-modal { transform: scale(1); }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #888;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+    .close-btn:hover { color: var(--ink); }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+
+    .file-drop {
+      border: 2px dashed var(--gold);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .file-drop:hover { background: rgba(201,144,42,0.07); }
+    .file-drop input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .file-drop-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .file-drop p { font-size: 0.95rem; color: #888; }
+    .file-drop p strong { color: var(--gold); }
+    .file-name-display { margin-top: 0.5rem; font-size: 0.9rem; color: var(--sage); font-weight: 600; }
+
+    .color-grid {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .color-opt {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .color-opt:hover, .color-opt.selected { border-color: var(--ink); transform: scale(1.15); }
+
+    /* ── READER MODAL ── */
+    .reader-modal {
+      background: var(--cream);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      transform: scale(0.95);
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+    .overlay.active .reader-modal { transform: scale(1); }
+
+    .reader-header {
+      background: var(--ink);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .reader-title-area h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+    .reader-title-area p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+    .reader-body {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      background: #fff;
+    }
+    .reader-body iframe,
+    .reader-body embed {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .reader-text-area {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 2.5rem 3rem;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--ink);
+      background: #fffdf8;
+    }
+    .reader-controls {
+      padding: 0.8rem 1.5rem;
+      background: var(--parchment);
+      border-top: 1px solid #e0d8cc;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .font-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .font-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    .font-size-display {
+      font-size: 0.9rem;
+      min-width: 40px;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    /* ── BOOK DETAIL MODAL ── */
+    .detail-modal {
+      background: var(--cream);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 600px;
+      padding: 0;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.3s;
+    }
+    .overlay.active .detail-modal { transform: scale(1); }
+
+    .detail-cover {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .detail-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .detail-cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+    .detail-body { padding: 1.8rem 2rem 2rem; }
+    .detail-genre-row { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.8rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      background: var(--parchment);
+      color: var(--sage);
+      border: 1px solid #d0c8b8;
+    }
+    .detail-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    .detail-author { font-size: 1.1rem; color: var(--rust); font-style: italic; margin-bottom: 1rem; }
+    .detail-desc { font-size: 1rem; line-height: 1.7; color: #444; margin-bottom: 1.5rem; }
+    .detail-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-read {
+      background: var(--ink);
+      color: var(--gold-light);
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.65rem 2rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-read:hover { background: #2e1d0e; }
+    .btn-delete {
+      background: transparent;
+      border: 1.5px solid #e74c3c;
+      color: #e74c3c;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-delete:hover { background: #e74c3c; color: #fff; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--ink);
+      color: var(--gold-light);
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      z-index: 1000;
+      transition: transform 0.3s;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 1rem 3rem; }
+      .hero-stats { gap: 1.5rem; }
+      .reader-text-area { padding: 1.5rem; }
+      .detail-body { padding: 1.2rem; }
+      .books-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">📚 <span>KitobXona</span></div>
+  <div class="header-actions">
+    <button class="btn btn-gold" onclick="openUpload()">+ Kitob Qo'shish</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Bilim — <em>Eng Katta</em><br>Boylik</h1>
+  <p>O'zingizning elektron kutubxonangizni yarating. Kitob yuklang, o'qing, ulashing.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" id="totalBooks">0</div>
+      <div class="stat-label">Jami Kitob</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="totalGenres">0</div>
+      <div class="stat-label">Janr</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Kitob nomi yoki muallif qidiring..." oninput="filterBooks()" />
+  <span class="search-icon">🔍</span>
+</div>
+
+<!-- MAIN -->
+<main>
+  <div class="section-header">
+    <h2 class="section-title">Barcha Kitoblar</h2>
+    <span class="section-count" id="bookCount">0 ta kitob</span>
+  </div>
+  <div class="books-grid" id="booksGrid">
+    <div class="empty-state" style="grid-column:1/-1">
+      <div class="icon">📖</div>
+      <p>Hali kitob qo'shilmagan.<br>Yuqoridagi tugmani bosib boshlang!</p>
+    </div>
+  </div>
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ── UPLOAD OVERLAY ── -->
+<div class="overlay" id="uploadOverlay">
+  <div class="upload-modal">
+    <button class="close-btn" onclick="closeUpload()">✕</button>
+    <h2 class="modal-title">📤 Yangi Kitob Qo'shish</h2>
+
+    <div class="form-group">
+      <label>Kitob nomi *</label>
+      <input type="text" id="bookTitle" placeholder="Masalan: O'tkan kunlar" />
+    </div>
+    <div class="form-group">
+      <label>Muallif *</label>
+      <input type="text" id="bookAuthor" placeholder="Masalan: Abdulla Qodiriy" />
+    </div>
+    <div class="form-group">
+      <label>Janr</label>
+      <select id="bookGenre">
+        <option value="Roman">Roman</option>
+        <option value="She'riyat">She'riyat</option>
+        <option value="Tarix">Tarix</option>
+        <option value="Ilm-fan">Ilm-fan</option>
+        <option value="Falsafa">Falsafa</option>
+        <option value="Biznes">Biznes</option>
+        <option value="Bolalar">Bolalar</option>
+        <option value="Detektiv">Detektiv</option>
+        <option value="Fantastika">Fantastika</option>
+        <option value="Biografiya">Biografiya</option>
+        <option value="Boshqa">Boshqa</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Qisqacha tavsif</label>
+      <textarea id="bookDesc" placeholder="Kitob haqida qisqacha..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Muqova rangi</label>
+      <div class="color-grid" id="colorGrid"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Kitob fayli (PDF, TXT, EPUB)</label>
+      <div class="file-drop" id="fileDrop">
+        <input type="file" id="bookFile" accept=".pdf,.txt,.epub" onchange="onFileChange()" />
+        <div class="file-drop-icon">📄</div>
+        <p><strong>Fayl tanlash</strong> yoki bu yerga tashlang</p>
+        <p style="font-size:0.8rem">PDF, TXT, EPUB qo'llab-quvvatlanadi</p>
+        <div class="file-name-display" id="fileNameDisplay"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-gold" style="width:100%;padding:0.8rem;font-size:1.1rem" onclick="addBook()">
+      ✅ Kitobni Qo'shish
+    </button>
+  </div>
+</div>
+
+<!-- ── DETAIL OVERLAY ── -->
+<div class="overlay" id="detailOverlay">
+  <div class="detail-modal" id="detailModal">
+    <button class="close-btn" style="top:1rem;right:1rem;z-index:5;background:rgba(0,0,0,0.4);color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center" onclick="closeDetail()">✕</button>
+    <div class="detail-cover" id="detailCover"></div>
+    <div class="detail-body">
+      <div class="detail-genre-row" id="detailTags"></div>
+      <h2 class="detail-title" id="detailTitle"></h2>
+      <p class="detail-author" id="detailAuthor"></p>
+      <p class="detail-desc" id="detailDesc"></p>
+      <div class="detail-actions">
+        <button class="btn-read" onclick="readCurrentBook()">📖 O'qishni Boshlash</button>
+        <button class="btn-delete" onclick="deleteCurrentBook()">🗑 O'chirish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── READER OVERLAY ── -->
+<div class="overlay" id="readerOverlay">
+  <div class="reader-modal">
+    <div class="reader-header">
+      <div class="reader-title-area">
+        <h2 id="readerTitle">Kitob nomi</h2>
+        <p id="readerAuthor">Muallif</p>
+      </div>
+      <button class="close-btn" style="position:static;color:rgba(255,255,255,0.7)" onclick="closeReader()">✕</button>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+    <div class="reader-controls">
+      <div class="font-controls">
+        <button class="font-btn" onclick="changeFontSize(-1)">A−</button>
+        <span class="font-size-display" id="fontSizeDisplay">18px</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+      </div>
+      <span style="font-size:0.85rem;color:#888">Shrift o'lchamini o'zgartiring</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── DATA ──
+  let books = JSON.parse(localStorage.getItem('kitobxona_books') || '[]');
+  let currentBookIndex = null;
+  let readerFontSize = 18;
+
+  const COLORS = [
+    { bg: 'linear-gradient(135deg,#8b3a1a,#c0632e)', emoji: '📕' },
+    { bg: 'linear-gradient(135deg,#1a3a5c,#2e6ea6)', emoji: '📘' },
+    { bg: 'linear-gradient(135deg,#1a5c2e,#2ea64a)', emoji: '📗' },
+    { bg: 'linear-gradient(135deg,#5c1a5c,#a62ea6)', emoji: '📙' },
+    { bg: 'linear-gradient(135deg,#5c4a1a,#c09a2e)', emoji: '📒' },
+    { bg: 'linear-gradient(135deg,#1a4a5c,#2ea6a6)', emoji: '📓' },
+    { bg: 'linear-gradient(135deg,#3a1a5c,#6e2ea6)', emoji: '📔' },
+    { bg: 'linear-gradient(135deg,#1a1a1a,#444)', emoji: '📃' },
+  ];
+  let selectedColor = 0;
+
+  // ── INIT ──
+  function init() {
+    buildColorGrid();
+    renderBooks(books);
+    updateStats();
+  }
+
+  function buildColorGrid() {
+    const grid = document.getElementById('colorGrid');
+    COLORS.forEach((c, i) => {
+      const div = document.createElement('div');
+      div.className = 'color-opt' + (i === 0 ? ' selected' : '');
+      div.style.background = c.bg;
+      div.onclick = () => {
+        document.querySelectorAll('.color-opt').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected');
+        selectedColor = i;
+      };
+      grid.appendChild(div);
+    });
+  }
+
+  function updateStats() {
+    document.getElementById('totalBooks').textContent = books.length;
+    const genres = new Set(books.map(b => b.genre));
+    document.getElementById('totalGenres').textContent = genres.size;
+    document.getElementById('bookCount').textContent = `${books.length} ta kitob`;
+  }
+
+  // ── RENDER ──
+  function renderBooks(list) {
+    const grid = document.getElementById('booksGrid');
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+        <div class="icon">📖</div>
+        <p>Kitob topilmadi.<br>Yangi kitob qo'shib ko'ring!</p>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = list.map((b, i) => {
+      const ci = b.colorIndex ?? 0;
+      const c = COLORS[ci];
+      const realIdx = books.indexOf(b);
+      return `<div class="book-card" onclick="openDetail(${realIdx})">
+        <div class="book-cover" style="background:${c.bg}">
+          <div class="book-cover-placeholder">${c.emoji}</div>
+          <span class="book-type-badge">${b.fileType || 'TEXT'}</span>
+        </div>
+        <div class="book-info">
+          <div class="book-title">${b.title}</div>
+          <div class="book-author">${b.author}</div>
+          <span class="book-genre">${b.genre}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function filterBooks() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = books.filter(b =>
+      b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
+    );
+    renderBooks(filtered);
+  }
+
+  // ── UPLOAD ──
+  function openUpload() {
+    document.getElementById('uploadOverlay').classList.add('active');
+    document.getElementById('bookTitle').focus();
+  }
+  function closeUpload() {
+    document.getElementById('uploadOverlay').classList.remove('active');
+    resetForm();
+  }
+  function resetForm() {
+    document.getElementById('bookTitle').value = '';
+    document.getElementById('bookAuthor').value = '';
+    document.getElementById('bookDesc').value = '';
+    document.getElementById('bookFile').value = '';
+    document.getElementById('fileNameDisplay').textContent = '';
+    selectedColor = 0;
+    document.querySelectorAll('.color-opt').forEach((el, i) => {
+      el.classList.toggle('selected', i === 0);
+    });
+  }
+
+  function onFileChange() {
+    const file = document.getElementById('bookFile').files[0];
+    if (file) {
+      document.getElementById('fileNameDisplay').textContent = '✅ ' + file.name;
+    }
+  }
+
+  function addBook() {
+    const title = document.getElementById('bookTitle').value.trim();
+    const author = document.getElementById('bookAuthor').value.trim();
+    const genre = document.getElementById('bookGenre').value;
+    const desc = document.getElementById('bookDesc').value.trim();
+    const fileInput = document.getElementById('bookFile');
+    const file = fileInput.files[0];
+
+    if (!title || !author) {
+      showToast('❗ Kitob nomi va muallif majburiy!');
+      return;
+    }
+
+    const book = {
+      title, author, genre, desc,
+      colorIndex: selectedColor,
+      fileType: file ? file.name.split('.').pop().toUpperCase() : 'TEXT',
+      fileData: null,
+      fileName: file ? file.name : null,
+      addedAt: new Date().toISOString()
+    };
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        book.fileData = e.target.result;
+        books.push(book);
+        saveAndRefresh();
+        closeUpload();
+        showToast('📚 Kitob muvaffaqiyatli qo\'shildi!');
+      };
+      if (file.name.endsWith('.txt')) {
+        reader.readAsText(file, 'UTF-8');
+      } else {
+        reader.readAsDataURL(file);
+      }
+    } else {
+      book.fileData = null;
+      books.push(book);
+      saveAndRefresh();
+      closeUpload();
+      showToast('📚 Kitob muvaffaqiyatli qo\'shildi!');
+    }
+  }
+
+  function saveAndRefresh() {
+    // Save only metadata (not large fileData) for localStorage
+    try {
+      const meta = books.map(b => ({...b, fileData: b.fileData ? '[[FILE]]' : null}));
+      localStorage.setItem('kitobxona_books', JSON.stringify(meta));
+    } catch(e) {}
+    renderBooks(books);
+    updateStats();
+  }
+
+  // ── DETAIL ──
+  function openDetail(idx) {
+    currentBookIndex = idx;
+    const b = books[idx];
+    const ci = b.colorIndex ?? 0;
+    const c = COLORS[ci];
+
+    document.getElementById('detailCover').innerHTML =
+      `<div class="detail-cover-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${c.bg};font-size:5rem">${c.emoji}</div>`;
+
+    document.getElementById('detailTags').innerHTML =
+      `<span class="tag">${b.genre}</span><span class="tag">${b.fileType || 'TEXT'}</span>`;
+    document.getElementById('detailTitle').textContent = b.title;
+    document.getElementById('detailAuthor').textContent = b.author;
+    document.getElementById('detailDesc').textContent = b.desc || 'Tavsif qo\'shilmagan.';
+
+    document.getElementById('detailOverlay').classList.add('active');
+  }
+
+  function closeDetail() {
+    document.getElementById('detailOverlay').classList.remove('active');
+    currentBookIndex = null;
+  }
+
+  function deleteCurrentBook() {
+    if (currentBookIndex === null) return;
+    if (!confirm('Bu kitobni o\'chirishni xohlaysizmi?')) return;
+    books.splice(currentBookIndex, 1);
+    saveAndRefresh();
+    closeDetail();
+    showToast('🗑 Kitob o\'chirildi.');
+  }
+
+  // ── READER ──
+  function readCurrentBook() {
+    if (currentBookIndex === null) return;
+    const b = books[currentBookIndex];
+    closeDetail();
+
+    document.getElementById('readerTitle').textContent = b.title;
+    document.getElementById('readerAuthor').textContent = b.author;
+    document.getElementById('readerOverlay').classList.add('active');
+
+    const body = document.getElementById('readerBody');
+    body.innerHTML = '';
+
+    if (!b.fileData) {
+      body.innerHTML = `<div class="reader-text-area" style="font-size:${readerFontSize}px;display:flex;align-items:center;justify-content:center;color:#aaa;font-style:italic">
+        <div style="text-align:center">
+          <div style="font-size:4rem;margin-bottom:1rem">📭</div>
+          <p>Bu kitob uchun fayl yuklanmagan.</p>
+          <p style="font-size:0.9rem;margin-top:0.5rem">Kitobni o'chirib qaytadan fayl bilan qo'shing.</p>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (b.fileType === 'PDF') {
+      const embed = document.createElement('embed');
+      embed.src = b.fileData;
+      embed.type = 'application/pdf';
+      embed.style.cssText = 'width:100%;height:100%;border:none';
+      body.appendChild(embed);
+    } else if (b.fileType === 'TXT') {
+      const div = document.createElement('div');
+      div.className = 'reader-text-area';
+      div.id = 'readerTextArea';
+      div.style.fontSize = readerFontSize + 'px';
+      div.innerHTML = `<pre style="white-space:pre-wrap;font-family:'Crimson Pro',Georgia,serif;font-size:inherit;line-height:1.85">${escapeHtml(b.fileData)}</pre>`;
+      body.appendChild(div);
+    } else {
+      body.innerHTML = `<div class="reader-text-area" style="display:flex;align-items:center;justify-content:center;color:#aaa">
+        <div style="text-align:center">
+          <div style="font-size:4rem;margin-bottom:1rem">📱</div>
+          <p><strong>${b.fileType}</strong> fayl formati uchun</p>
+          <p style="margin-top:0.5rem">Ushbu format to'g'ridan-to'g'ri ko'rishni qo'llab-quvvatlamaydi.</p>
+          <a href="${b.fileData}" download="${b.fileName}" style="display:inline-block;margin-top:1rem;padding:0.6rem 1.5rem;background:#1a1108;color:#e8b84b;border-radius:6px;text-decoration:none;font-weight:600">⬇ Yuklab olish</a>
+        </div>
+      </div>`;
+    }
+  }
+
+  function closeReader() {
+    document.getElementById('readerOverlay').classList.remove('active');
+    document.getElementById('readerBody').innerHTML = '';
+  }
+
+  function changeFontSize(delta) {
+    readerFontSize = Math.min(32, Math.max(12, readerFontSize + delta));
+    document.getElementById('fontSizeDisplay').textContent = readerFontSize + 'px';
+    const area = document.getElementById('readerTextArea');
+    if (area) area.style.fontSize = readerFontSize + 'px';
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── CLOSE ON BACKDROP ──
+  ['uploadOverlay','detailOverlay','readerOverlay'].forEach(id => {
+    document.getElementById(id).addEventListener('click', function(e) {
+      if (e.target === this) {
+        if (id === 'uploadOverlay') closeUpload();
+        else if (id === 'detailOverlay') closeDetail();
+        else closeReader();
+      }
+    });
+  });
+
+  // ── DEMO BOOKS ──
+  function addDemoBooks() {
+    if (books.length > 0) return;
+    books = [
+      { title: "O'tkan Kunlar", author: "Abdulla Qodiriy", genre: "Roman", desc: "O'zbek adabiyotining eng mashhur romani. Otabek va Kumushning sevgi qissasi.", colorIndex: 0, fileType: 'TXT', fileData: null, addedAt: new Date().toISOString() },
+      { title: "Mehrobdan Chayon", author: "Abdulla Qodiriy", genre: "Roman", desc: "Dramatik voqealar va muhabbat haqidagi asarlar.", colorIndex: 1, fileType: 'TXT', fileData: null, addedAt: new Date().toISOString() },
+      { title: "Navbahor", author: "Hamza Hakimzoda", genre: "She'riyat", desc: "O'zbek she'riyatining nodir namunalari.", colorIndex: 2, fileType: 'TXT', fileData: null, addedAt: new Date().toISOString() },
+    ];
+    saveAndRefresh();
+  }
+
+  init();
+  addDemoBooks();
+</script>
+</body>
+</html>
